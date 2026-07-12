@@ -42,6 +42,26 @@ Example Docker command:
 docker run --name booking-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=booking -p 5432:5432 -d postgres:16
 ```
 
+## Docker Support
+
+The project includes a multi-stage `Dockerfile` and a `docker-compose.yml` file for local development.
+
+Build the development image:
+
+```bash
+docker compose build
+```
+
+Start the API and PostgreSQL together:
+
+```bash
+docker compose up --build
+```
+
+Swagger will be available at `http://localhost:3000/api/docs`.
+
+If you want the production image, build the `production` stage from the Dockerfile.
+
 ## Running the Application
 
 Development mode:
